@@ -1,0 +1,27 @@
+[build]
+  command = "node netlify/build.js"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "24"
+
+[functions]
+  directory = "netlify/functions"
+  included_files = ["dist/games.json"]
+
+# Trang hỏi /api/games ở mọi bản. Trên Netlify đó là một file tĩnh.
+[[redirects]]
+  from = "/api/games"
+  to = "/games.json"
+  status = 200
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    # Mã sha256 và style 'unsafe-inline' là để huy hiệu "Powered by Netlify" hiện được: gói miễn phí bắt buộc có nó,
+    # và nó nằm trong khung srcdoc nên chịu chung luật của trang. Netlify đổi mã huy hiệu thì phải cập nhật sha256.
+    Content-Security-Policy = "default-src 'self'; script-src 'self' 'sha256-BkKP2XO6WOEc3kXOiLr2ZoY83hamalKjPY9xBcbXVuw='; style-src 'self' 'unsafe-inline'; img-src 'self' https: http: data:; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "no-referrer"
+    Cross-Origin-Resource-Policy = "same-origin"
+    Strict-Transport-Security = "max-age=31536000"

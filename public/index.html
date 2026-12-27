@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Coconut</title>
+<link rel="icon" href="/icon.svg">
+<link rel="stylesheet" href="/style.css">
+<script type="module" src="/app.js"></script>
+</head>
+<body>
+<div class="coconut" aria-hidden="true"><div class="meat"><div class="hollow"><div class="water" id="water"></div></div></div><i></i><i></i><i></i></div>
+
+<main>
+  <header>
+    <h1>Coconut</h1>
+    <nav aria-label="Chế độ">
+      <button type="button" data-view="game">Game</button>
+      <button type="button" data-view="custom">Tự đặt</button>
+      <button type="button" data-view="saved">Mẫu đã lưu</button>
+      <button type="button" data-view="donate">Ủng hộ</button>
+      <button type="button" data-view="account" class="web-only">Tài khoản</button>
+    </nav>
+  </header>
+
+  <section id="view-game" hidden>
+    <label class="search"><span class="sr">Tìm game</span><input id="search" type="search" placeholder="Tìm tên game, hoặc gõ tắt như lol, hsr" autocomplete="off"></label>
+    <div class="filters">
+      <button type="button" data-filter="all">Tất cả</button>
+      <button type="button" data-filter="favorites">Yêu thích</button>
+      <button type="button" data-filter="recents">Gần đây</button>
+      <span id="count"></span>
+    </div>
+    <p id="gamesNote" class="note" role="status"></p>
+    <ul id="games"></ul>
+    <button type="button" id="more" class="quiet" hidden>Xem thêm</button>
+    <form id="fields-game" class="gametext">
+      <h2>Chữ dưới tên game</h2>
+      <div class="pair">
+        <div class="field" data-key="details"><label for="g-details">Dòng thứ nhất</label><input id="g-details" maxlength="128" placeholder="Leo hạng cùng bạn" aria-describedby="e-g-details"><p class="error" id="e-g-details"></p></div>
+        <div class="field" data-key="state"><label for="g-state">Dòng thứ hai</label><input id="g-state" maxlength="128" aria-describedby="e-g-state"><p class="error" id="e-g-state"></p></div>
+      </div>
+    </form>
+  </section>
+
+  <section id="view-custom" hidden>
+    <details id="appBox" class="appbox local-only">
+      <summary><span id="appSummary">Bước đầu: tạo Application ID của bạn</span></summary>
+      <p>Thẻ tự đặt cần một ứng dụng Discord đứng tên. Ứng dụng này miễn phí, tạo một lần rồi dùng cho mọi thẻ.</p>
+      <ol>
+        <li>Mở <a href="https://discord.com/developers/applications" target="_blank" rel="noopener noreferrer">trang Developer của Discord</a>, bấm <b>New Application</b> và đặt tên tuỳ ý.</li>
+        <li>Trong <b>General Information</b>, chép <b>Application ID</b>.</li>
+        <li>Dán vào ô dưới đây.</li>
+      </ol>
+      <div class="field" data-key="clientId"><label for="appId">Application ID</label><input id="appId" inputmode="numeric" autocomplete="off" spellcheck="false" placeholder="17 đến 20 chữ số" aria-describedby="e-appId"><p class="error" id="e-appId"></p></div>
+      <p class="note">Đây là mã công khai, không phải token. Coconut không bao giờ hỏi token hay mật khẩu Discord.</p>
+    </details>
+
+    <form id="fields-custom">
+      <fieldset class="types"><legend>Loại hoạt động</legend>
+        <label><input type="radio" name="type" value="0"><span>Đang chơi</span></label>
+        <label><input type="radio" name="type" value="2"><span>Đang nghe</span></label>
+        <label><input type="radio" name="type" value="3"><span>Đang xem</span></label>
+        <label><input type="radio" name="type" value="5"><span>Đang thi đấu</span></label>
+      </fieldset>
+      <div class="field" data-key="name"><label for="c-name">Tên hoạt động</label><input id="c-name" maxlength="128" placeholder="Tên hiện trên thẻ" aria-describedby="e-c-name"><p class="error" id="e-c-name"></p></div>
+      <div class="pair">
+        <div class="field" data-key="details"><label for="c-details">Dòng thứ nhất</label><input id="c-details" maxlength="128" aria-describedby="e-c-details"><p class="error" id="e-c-details"></p></div>
+        <div class="field" data-key="state"><label for="c-state">Dòng thứ hai</label><input id="c-state" maxlength="128" aria-describedby="e-c-state"><p class="error" id="e-c-state"></p></div>
+      </div>
+      <label class="switch"><input type="checkbox" id="c-timer"><span>Hiện đồng hồ đếm giờ</span></label>
+
+      <h2>Hình ảnh</h2>
+      <div class="pair">
+        <div class="field" data-key="largeImage"><label for="c-largeImage">Link ảnh lớn</label><input id="c-largeImage" maxlength="300" placeholder="https://…" aria-describedby="e-c-largeImage"><p class="error" id="e-c-largeImage"></p></div>
+        <div class="field" data-key="largeText"><label for="c-largeText">Chú thích ảnh lớn</label><input id="c-largeText" maxlength="128" aria-describedby="e-c-largeText"><p class="error" id="e-c-largeText"></p></div>
+        <div class="field" data-key="smallImage"><label for="c-smallImage">Link ảnh nhỏ ở góc</label><input id="c-smallImage" maxlength="300" placeholder="https://…" aria-describedby="e-c-smallImage"><p class="error" id="e-c-smallImage"></p></div>
+        <div class="field" data-key="smallText"><label for="c-smallText">Chú thích ảnh nhỏ</label><input id="c-smallText" maxlength="128" aria-describedby="e-c-smallText"><p class="error" id="e-c-smallText"></p></div>
+      </div>
+
+      <h2>Nút liên kết</h2>
+      <div class="pair">
+        <div class="field" data-key="button0label"><label for="c-button0label">Chữ trên nút 1</label><input id="c-button0label" maxlength="32" aria-describedby="e-c-button0label"><p class="error" id="e-c-button0label"></p></div>
+        <div class="field" data-key="button0url"><label for="c-button0url">Link nút 1</label><input id="c-button0url" maxlength="512" placeholder="https://…" aria-describedby="e-c-button0url"><p class="error" id="e-c-button0url"></p></div>
+        <div class="field" data-key="button1label"><label for="c-button1label">Chữ trên nút 2</label><input id="c-button1label" maxlength="32" aria-describedby="e-c-button1label"><p class="error" id="e-c-button1label"></p></div>
+        <div class="field" data-key="button1url"><label for="c-button1url">Link nút 2</label><input id="c-button1url" maxlength="512" placeholder="https://…" aria-describedby="e-c-button1url"><p class="error" id="e-c-button1url"></p></div>
+      </div>
+    </form>
+  </section>
+
+  <section id="view-saved" hidden>
+    <form id="saveForm" class="saveform">
+      <div class="field"><label for="saveName">Lưu thẻ đang xem trước thành mẫu</label><input id="saveName" maxlength="60" placeholder="Tên mẫu" required></div>
+      <button class="quiet">Lưu mẫu</button>
+    </form>
+    <p id="savedNote" class="note" role="status"></p>
+    <ul id="saved"></ul>
+  </section>
+
+  <section id="view-donate" hidden>
+    <h2>Ủng hộ nhà phát triển</h2>
+    <p id="donateText"></p>
+    <img id="qr" alt="Mã QR để chuyển khoản ủng hộ" hidden>
+    <ul id="accounts"></ul>
+    <ul id="links"></ul>
+  </section>
+
+  <section id="view-account" hidden>
+    <h2>Tài khoản</h2>
+    <p id="accountText"></p>
+    <div class="actions" id="accountActions" hidden>
+      <button type="button" class="quiet" id="logout">Đăng xuất</button>
+      <button type="button" class="quiet danger" id="delete">Xoá tài khoản và dữ liệu</button>
+    </div>
+    <p><a href="/rieng-tu">Coconut lưu những gì về bạn</a></p>
+  </section>
+</main>
+
+<aside aria-label="Thẻ Discord">
+  <div class="card">
+    <div class="banner"></div>
+    <img class="avatar" id="avatar" alt="">
+    <p class="who"><b id="who"></b><span id="handle"></span></p>
+    <div class="activity">
+      <p class="verb" id="p-verb"></p>
+      <div class="row">
+        <div class="art"><img id="p-large" alt=""><span id="p-letter"></span><img id="p-small" alt="" hidden></div>
+        <div class="lines"><b id="p-title"></b><span id="p-line1"></span><span id="p-line2"></span><span id="p-line3"></span><time id="p-time"></time></div>
+      </div>
+      <div id="p-buttons"></div>
+    </div>
+  </div>
+
+  <div class="controls">
+    <label class="web-only"><span>Hệ máy</span><select id="platform"><option value="desktop">Không hiện</option><option value="ps5">PlayStation 5</option><option value="xbox">Xbox</option><option value="meta_quest">Meta Quest</option></select></label>
+    <label><span>Tự tắt sau</span><select id="offMinutes"><option value="0">Không hẹn</option><option value="30">30 phút</option><option value="60">1 giờ</option><option value="120">2 giờ</option><option value="240">4 giờ</option><option value="480">8 giờ</option><option value="720">12 giờ</option></select></label>
+    <label><span>Đồng hồ đếm lại</span><select id="resetHours"><option value="0">Không</option><option value="1">Mỗi 1 giờ</option><option value="3">Mỗi 3 giờ</option><option value="6">Mỗi 6 giờ</option><option value="12">Mỗi 12 giờ</option></select></label>
+    <div class="run"><a id="login" href="/login" hidden>Đăng nhập Discord</a><button type="button" id="start">Bật thẻ</button><button type="button" id="stop" hidden>Tắt</button></div>
+    <p id="status" role="status"></p>
+    <button type="button" class="link" popovertarget="help">Không thấy thẻ?</button>
+  </div>
+</aside>
+
+<div id="help" popover>
+  <h2>Không thấy thẻ trên Discord?</h2>
+  <ul>
+    <li class="local-only">Mở Discord bản cài trên máy tính. Discord trên trình duyệt hay điện thoại không nhận thẻ.</li>
+    <li class="web-only">Đợi vài giây rồi mở lại hồ sơ của bạn trên Discord.</li>
+    <li class="web-only">Giờ tự tắt và giờ đếm lại có thể trễ tới 5 phút.</li>
+    <li>Trong Cài đặt của Discord, tìm mục quyền riêng tư hoạt động và bật chia sẻ hoạt động.</li>
+    <li>Đang để trạng thái Ẩn thì người khác không thấy thẻ.</li>
+    <li>Nút liên kết chỉ người khác bấm được, bạn không bấm được nút của chính mình.</li>
+    <li>Đang mở game thật thì Discord có thể ưu tiên hiện game đó.</li>
+  </ul>
+  <button type="button" class="quiet" popovertarget="help" popovertargetaction="hide">Đóng</button>
+</div>
+</body>
+</html>

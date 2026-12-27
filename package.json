@@ -1,0 +1,24 @@
+{
+  "name": "coconut-rpc",
+  "version": "1.0.0",
+  "description": "Lightweight open-source web app to set and keep Discord Rich Presence alive 24/7 via OAuth2 — no user token required",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/TunAnh0711/CoconutRPC.git"
+  },
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "start": "node --env-file-if-exists=.env web/server.js",
+    "web": "node --env-file-if-exists=.env web/server.js",
+    "web:demo": "node tests/web-demo.js",
+    "build:netlify": "node netlify/build.js",
+    "test": "node --test --test-timeout=20000"
+  },
+  "dependencies": {
+    "@netlify/blobs": "^11.1.15"
+  }
+}
